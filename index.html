@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Food Quiz Adventure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Start Screen -->
+    <div class="start-screen" id="startScreen">
+        <div class="start-content">
+            <div class="game-logo">
+                <i class="fas fa-paw"></i> Animal Food Quiz <i class="fas fa-paw"></i>
+            </div>
+            <p class="start-subtitle">Guess what animals eat in this fun quiz!</p>
+            <button class="start-btn" onclick="startGame()">
+                <i class="fas fa-play"></i> Start Quiz
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div class="game-container" id="gameContainer">
+        <!-- Game Header -->
+        <header class="game-header">
+            <div class="game-title">
+                <i class="fas fa-trophy"></i>
+                Animal Food Quiz
+            </div>
+            <div class="game-stats">
+                <div class="stat-item level-indicator">
+                    <span class="stat-label">Level</span>
+                    <span class="stat-value" id="level">1</span>
+                </div>
+                <div class="stat-item score-indicator">
+                    <span class="stat-label">Score</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat-item timer">
+                    <span class="stat-label">Time</span>
+                    <span class="stat-value" id="timer">0:00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-header">
+                <span class="progress-label">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">6</span></span>
+                <span class="progress-percentage" id="progressPercentage">0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="achievements">
+            <div class="achievement" id="achievement1" data-achievement="first">
+                <i class="fas fa-star"></i>
+                <span class="achievement-tooltip">First Correct Answer</span>
+            </div>
+            <div class="achievement" id="achievement2" data-achievement="streak">
+                <i class="fas fa-fire"></i>
+                <span class="achievement-tooltip">3 Streak</span>
+            </div>
+            <div class="achievement" id="achievement3" data-achievement="perfect">
+                <i class="fas fa-medal"></i>
+                <span class="achievement-tooltip">Perfect Level</span>
+            </div>
+            <div class="achievement" id="achievement4" data-achievement="master">
+                <i class="fas fa-crown"></i>
+                <span class="achievement-tooltip">Quiz Master</span>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <section class="quiz-section">
+            <div class="quiz-header">
+                <div class="question-number">Question <span id="questionNumber">1</span></div>
+                <div class="question-text">What does this animal eat?</div>
+            </div>
+
+            <div class="animal-display">
+                <div class="animal-image-container">
+                    <img src="" alt="Animal" class="animal-image" id="animalImage">
+                </div>
+                <div class="animal-name" id="animalName">Loading...</div>
+            </div>
+
+            <div class="feedback-message" id="feedbackMessage">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div class="feedback-text" id="feedbackText"></div>
+            </div>
+
+            <div class="answer-options">
+                <button class="answer-btn herbivore-btn" onclick="checkAnswer('herbivore')">
+                    <div class="answer-icon"><i class="fas fa-leaf"></i></div>
+                    <div class="answer-text">Herbivore</div>
+                    <div class="answer-description">Plant Eater</div>
+                </button>
+                <button class="answer-btn carnivore-btn" onclick="checkAnswer('carnivore')">
+                    <div class="answer-icon"><i class="fas fa-drumstick-bite"></i></div>
+                    <div class="answer-text">Carnivore</div>
+                    <div class="answer-description">Meat Eater</div>
+                </button>
+                <button class="answer-btn omnivore-btn" onclick="checkAnswer('omnivore')">
+                    <div class="answer-icon"><i class="fas fa-utensils"></i></div>
+                    <div class="answer-text">Omnivore</div>
+                    <div class="answer-description">Eats Everything</div>
+                </button>
+            </div>
+
+            <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+                Next Question <i class="fas fa-arrow-right"></i>
+            </button>
+        </section>
+
+        <!-- Game Controls -->
+        <div class="game-controls">
+            <button class="game-btn reset-btn" onclick="resetGame()">
+                <i class="fas fa-redo"></i> Reset Quiz
+            </button>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="result-modal" id="resultModal">
+        <div class="result-content">
+            <div class="result-icon" id="resultIcon"></div>
+            <h2 class="result-title" id="resultTitle"></h2>
+            <div class="result-stats">
+                <div class="result-stat">
+                    <div class="result-stat-value" id="correctAnswers">0</div>
+                    <div class="result-stat-label">Correct</div>
+                </div>
+                <div class="result-stat">
+                    <div class="result-stat-value" id="totalQuestionsResult">0</div>
+                    <div class="result-stat-label">Total</div>
+                </div>
+                <div class="result-stat">
+                    <div class="result-stat-value" id="finalScore">0</div>
+                    <div class="result-stat-label">Score</div>
+                </div>
+            </div>
+            <div class="result-stars" id="resultStars"></div>
+            <p class="result-message" id="resultMessage"></p>
+            <button class="result-btn" id="resultBtn" onclick="handleResultAction()">Continue</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
